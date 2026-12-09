@@ -2,6 +2,17 @@ spring:
   application:
     name: kodaticket
 
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: "${kodaticket.storage.max-file-size-bytes}B"
+      max-request-size: "${STORAGE_MAX_REQUEST_SIZE:6MB}"
+      file-size-threshold: 0B
+
+  mvc:
+    problemdetails:
+      enabled: true
+
   web:
     error:
       include-stacktrace: never

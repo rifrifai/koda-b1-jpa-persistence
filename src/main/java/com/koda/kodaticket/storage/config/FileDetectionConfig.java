@@ -31,7 +31,7 @@ public class FileDetectionConfig {
 
     @Bean
     @Profile("dev")
-    @DependsOn("taka") // DependsOn digunakan utk meng init bean berikut terlebih dahulu
+    @DependsOn("tika") // DependsOn digunakan utk meng init bean berikut terlebih dahulu
     public ApplicationRunner tikaDemoRunner(ObjectProvider<Tika> provider){
         return args -> {
             if (args.containsOption("demo-tika")){
