@@ -23,7 +23,7 @@ Content-Type: application/json
 
 {
     "name": "Debry Classico",
-    "price": "400000",
+    "price": "100",
     "stock": 20
 }
 

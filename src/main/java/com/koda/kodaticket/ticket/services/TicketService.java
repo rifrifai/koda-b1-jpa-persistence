@@ -7,6 +7,7 @@ import java.util.Optional;
 // import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
+import com.koda.kodaticket.common.aspect.TrackExecutionTime;
 import com.koda.kodaticket.ticket.config.TicketProperties;
 import com.koda.kodaticket.ticket.entities.Ticket;
 import com.koda.kodaticket.ticket.entities.TicketPage;
@@ -28,6 +29,11 @@ public class TicketService {
     //     this.properties = properties;
     // }
 
+    public Optional<Ticket> findByIdViaSelfInvocation(long id) {
+        return this.findById(id);
+    }
+
+    @TrackExecutionTime
     public Optional<Ticket> findById(long id) {
         if (id <= 0)
             throw new InvalidOperationException("ID must be greater than 0");
@@ -35,6 +41,7 @@ public class TicketService {
         return repo.findById(id);
     }
 
+    @TrackExecutionTime
     public TicketPage findPage(long afterId, int size) {
         if (afterId < 0)
             throw new InvalidOperationException("cannot be negative");
@@ -49,12 +56,14 @@ public class TicketService {
         return new TicketPage(items, nextCursor);
     }
 
+    @TrackExecutionTime
     public Ticket create(String name, BigDecimal price, int stock) {
         validatePrice(price);
         String normalizedName = normalizeName(name);
         return repo.create(normalizedName, price, stock);
     }
 
+    @TrackExecutionTime
     public Optional<Ticket> update(
             long id, String name, BigDecimal price, int stock) {
         validateId(id);
@@ -64,6 +73,7 @@ public class TicketService {
         return repo.update(replacement);
     }
 
+    @TrackExecutionTime
     public boolean deleteById(long id) {
         validateId(id);
         return repo.deleteById(id);

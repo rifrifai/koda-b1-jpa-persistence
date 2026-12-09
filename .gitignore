@@ -5,6 +5,8 @@ target/
 !**/src/test/**/target/
 
 storage/*
+/fixtures/
+/downloaded-*
 
 ### STS ###
 .apt_generated
