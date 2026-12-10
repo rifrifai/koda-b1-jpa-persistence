@@ -33,17 +33,27 @@ management:
 
   endpoint:
     health:
-      show-details: never
+      show-details: always
+      show-components: always
+      probes:
+        enabled: true
 
 logging:
   level:
     root: info
     "[com.koda.kodaticket]": info
+  
+  pattern:
+    level: "%5p [correlationId=%X{correlationId:-none}]"
 
 kodaticket:
   ticket:
     min-price: 1000
     max-page-size: 50
+
+  structured:
+    format:
+      console: logstash
 
   export:
     enabled: false
