@@ -76,7 +76,7 @@ public class TicketAttachmentController {
                 .contentType(MediaType.parseMediaType(metadata.contentType()))
                 .contentLength(metadata.fileSize())
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
-                .header("X-Content-Type-Options", "nosniff")
+                //.header("X-Content-Type-Options", "nosniff") di comment karena sudah ada di SecurityHeadersFilter
                 .cacheControl(CacheControl.noStore())
                 .body(result.resource());
 

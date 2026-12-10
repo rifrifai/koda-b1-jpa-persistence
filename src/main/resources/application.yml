@@ -48,6 +48,9 @@ kodaticket:
   export:
     enabled: false
 
+  cors:
+    allowedOrigins: []
+
   storage:
     root-directory: ${STORAGE_ROOT:./storage/tickets}
     max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}

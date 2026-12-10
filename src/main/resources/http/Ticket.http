@@ -10,6 +10,13 @@ GET {{host}}/actuator/info
 ### prometheus
 GET {{host}}/actuator/prometheus
 
+# ========= CORS ==========
+### test
+OPTIONS {{host}}/api/v1/tickets/
+Origin: http://localhost:5173
+Access-Control-Request-Method: GET
+Accept: application/json
+
 # ======== TICKETS =========
 ### find tickets with pagination
 GET {{host}}/api/v1/tickets?size=50

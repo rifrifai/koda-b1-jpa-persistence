@@ -15,3 +15,6 @@ kodaticket:
   ticket:
     min-price: 1000
     max-page-size: 20
+
+  cors:
+    allowedOrigins: []
