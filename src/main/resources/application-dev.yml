@@ -2,7 +2,7 @@ spring:
   jpa:
     properties:
       hibernate:
-        format_sql: true
+        '[format_sql]': true
 
   flyway:
     locations:
@@ -12,7 +12,9 @@ spring:
 logging:
   level:
     root: info
-    "[com.koda.kodaticket]": DEBUG
+    '[com.koda.kodaticket]': DEBUG
+    '[org.hibernate.SQL]': DEBUG
+    '[org.hibernate.orm.jdbc.bind]': TRACE
 
 management:
   endpoints:

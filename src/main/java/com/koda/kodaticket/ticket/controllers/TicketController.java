@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,11 +38,11 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @Tag(name = "Ticket", description = "Ticket Management API")
 @RestController
 @RequestMapping("/api/v1/tickets")
 @RequiredArgsConstructor
-
 public class TicketController {
     private final TicketService service;
 
@@ -60,6 +61,7 @@ public class TicketController {
 
     @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> findById(@PathVariable @Positive long id) {
+        if (id <= 0) return ResponseEntity.badRequest().build();
         return ResponseEntity.of(
                 service.findById(id).map(TicketResponse::from));
     }
@@ -82,8 +84,9 @@ public class TicketController {
 
         URI location = UriComponentsBuilder
                 .fromPath("/api/v1/tickets/{id}")
-                .buildAndExpand(ticket.id())
+                .buildAndExpand(ticket.getId())
                 .toUri();
+                
         return ResponseEntity.created(location).body(TicketResponse.from(ticket));
     }
 

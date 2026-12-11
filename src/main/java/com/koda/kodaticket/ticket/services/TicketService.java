@@ -4,8 +4,10 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.PageRequest;
 // import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.koda.kodaticket.common.aspect.TrackExecutionTime;
 import com.koda.kodaticket.ticket.config.TicketProperties;
@@ -23,44 +25,43 @@ public class TicketService {
     private final TicketRepository repo;
     private final TicketProperties properties;
 
-    // ====== Bean Resolution =======
-    // public TicketService(@Qualifier("demoTicketRepo") TicketRepository repo, TicketProperties properties) {
-    //     this.repo = repo;
-    //     this.properties = properties;
-    // }
-
     public Optional<Ticket> findByIdViaSelfInvocation(long id) {
         return this.findById(id);
     }
 
     @TrackExecutionTime
+    @Transactional(readOnly = true)
     public Optional<Ticket> findById(long id) {
-        if (id <= 0)
-            throw new InvalidOperationException("ID must be greater than 0");
-
+        validateId(id);
         return repo.findById(id);
     }
 
     @TrackExecutionTime
+    @Transactional
     public TicketPage findPage(long afterId, int size) {
         if (afterId < 0)
             throw new InvalidOperationException("cannot be negative");
         if (size < 1 || size > properties.maxPageSize())
             throw new InvalidOperationException("Page size must be between 1 - 100");
 
-        List<Ticket> results = repo.findAfter(afterId, size + 1);
+        var pageable = PageRequest.of(0, size + 1);
+
+        List<Ticket> results = repo.findByIdGreaterThanOrderByIdAsc(afterId, pageable);
+
         boolean hasMore = results.size() > size;
         List<Ticket> items = hasMore ? results.subList(0, size) : results;
-        Long nextCursor = hasMore ? items.getLast().id() : null;
+        Long nextCursor = hasMore ? items.getLast().getId() : null;
 
         return new TicketPage(items, nextCursor);
     }
 
     @TrackExecutionTime
+    @Transactional
     public Ticket create(String name, BigDecimal price, int stock) {
         validatePrice(price);
-        String normalizedName = normalizeName(name);
-        return repo.create(normalizedName, price, stock);
+        Ticket ticket = new Ticket(normalizeName(name), price, stock);
+
+        return repo.save(ticket);
     }
 
     @TrackExecutionTime
@@ -68,15 +69,21 @@ public class TicketService {
             long id, String name, BigDecimal price, int stock) {
         validateId(id);
         validatePrice(price);
-        Ticket replacement = new Ticket(id, normalizeName(name), price, stock);
-
-        return repo.update(replacement);
+    
+        return repo.findById(id).map(ticket -> {
+            ticket.updateDetails(normalizeName(name), price, stock);
+            // return repo.save(ticket); // tanpa @Transactional
+            return ticket;
+        });
     }
 
     @TrackExecutionTime
     public boolean deleteById(long id) {
         validateId(id);
-        return repo.deleteById(id);
+        return repo.findById(id).map(ticket -> {
+            repo.delete(ticket);
+            return true;
+        }).orElseThrow();
     }
 
     // ===== HELPER ======
