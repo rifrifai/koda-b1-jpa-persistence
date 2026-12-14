@@ -17,12 +17,12 @@ public record TicketAttachmentResponse(
         TicketAttachment attachment
     ){
         return new TicketAttachmentResponse(
-            attachment.id(),
-            attachment.ticketId(),
-            attachment.originalFilename(),
-            attachment.contentType(),
-            attachment.fileSize(),
-            attachment.createdAt()
+            attachment.getId(),
+            attachment.getTicketId(),
+            attachment.getOriginalFilename(),
+            attachment.getContentType(),
+            attachment.getFileSize(),
+            attachment.getCreatedAt()
         );
     }
     

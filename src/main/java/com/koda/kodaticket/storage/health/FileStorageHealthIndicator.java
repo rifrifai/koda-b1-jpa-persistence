@@ -5,9 +5,11 @@ import java.nio.file.Path;
 
 import org.springframework.boot.health.contributor.Health;
 import org.springframework.boot.health.contributor.HealthIndicator;
+import org.springframework.stereotype.Component;
 
 import com.koda.kodaticket.storage.config.FileStorageProperties;
 
+@Component("fileStorage")
 public class FileStorageHealthIndicator implements HealthIndicator {
     private final Path rootDirectory;
 

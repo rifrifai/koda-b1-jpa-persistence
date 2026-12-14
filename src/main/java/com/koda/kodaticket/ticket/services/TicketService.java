@@ -37,7 +37,7 @@ public class TicketService {
     }
 
     @TrackExecutionTime
-    @Transactional
+    @Transactional(readOnly = true)
     public TicketPage findPage(long afterId, int size) {
         if (afterId < 0)
             throw new InvalidOperationException("cannot be negative");
@@ -65,6 +65,7 @@ public class TicketService {
     }
 
     @TrackExecutionTime
+    @Transactional
     public Optional<Ticket> update(
             long id, String name, BigDecimal price, int stock) {
         validateId(id);
@@ -78,11 +79,13 @@ public class TicketService {
     }
 
     @TrackExecutionTime
+    @Transactional
     public boolean deleteById(long id) {
         validateId(id);
         return repo.findById(id).map(ticket -> {
             repo.delete(ticket);
             return true;
+            
         }).orElseThrow();
     }
 

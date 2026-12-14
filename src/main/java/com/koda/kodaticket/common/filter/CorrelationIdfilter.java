@@ -40,6 +40,5 @@ public class CorrelationIdfilter extends OncePerRequestFilter {
                 MDC.put(MDC_KEY, correlationId);
         }
     }
-
     
 }

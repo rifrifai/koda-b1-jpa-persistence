@@ -6,6 +6,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import com.koda.kodaticket.common.filter.CorrelationIdfilter;
 import com.koda.kodaticket.common.interceptor.HandlerLoggingInterceptor;
 
 import lombok.RequiredArgsConstructor;
@@ -29,7 +30,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .allowedOrigins(allowedOrigins)
                 .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH")
                 .allowedHeaders(HttpHeaders.ACCEPT, HttpHeaders.CONTENT_TYPE)
-                .exposedHeaders(HttpHeaders.CONTENT_DISPOSITION, HttpHeaders.LOCATION)
+                .exposedHeaders(HttpHeaders.CONTENT_DISPOSITION, HttpHeaders.LOCATION, CorrelationIdfilter.HEADER_NAME) 
                 .allowCredentials(false)
                 .maxAge(600); //maxAge berfungsi untuk mengatur berapa lama prefligt nya di client
     }

@@ -12,12 +12,15 @@ import org.springframework.context.annotation.Profile;
 import com.koda.kodaticket.ticket.config.TicketProperties;
 import com.koda.kodaticket.ticket.services.TicketService;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Configuration(proxyBeanMethods = false)
 @Profile("dev")
 public class DevelopmentConfiguration {
-    private static final Logger log = LoggerFactory.getLogger(
-        DevelopmentConfiguration.class
-    );
+    // private static final Logger log = LoggerFactory.getLogger(
+    //     DevelopmentConfiguration.class
+    // );
 
     @Bean
     public ApplicationRunner developmentStartupLogger(

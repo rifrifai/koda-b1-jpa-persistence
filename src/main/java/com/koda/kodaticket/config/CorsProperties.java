@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "kodastore.cors")
+@ConfigurationProperties(prefix = "kodaticket.cors")
 public record CorsProperties(
     List<String> allowedOrigins
 ) {

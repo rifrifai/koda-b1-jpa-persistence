@@ -1,4 +1,4 @@
-package com.koda.kodaticket.ticket;
+package com.koda.kodaticket.ticket.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

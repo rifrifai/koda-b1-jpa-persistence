@@ -11,6 +11,6 @@ public record TicketResponse (
     boolean available
 ){
     public static TicketResponse from(Ticket ticket){
-        return  new TicketResponse(ticket.id(), ticket.name(), ticket.price(), ticket.Stock() > 0);
+        return  new TicketResponse(ticket.getId(), ticket.getName(), ticket.getPrice(), ticket.getStock() > 0);
     }
 }

@@ -34,19 +34,20 @@ import lombok.RequiredArgsConstructor;
 public class TicketAttachmentController {
     private final TicketAttachmentService service;
 
-    // ====== UPLOAD ATTACHMENT ======
+    // ====== Upload Attachment
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<TicketAttachmentResponse> upload(
             @PathVariable("ticketId") long ticketId,
             @RequestParam("file") MultipartFile file) {
+
         // run business logic upload
         var attachment = service.upload(ticketId, file);
 
         // create url to access file
         URI location = UriComponentsBuilder
-                .fromPath("/api/v1/tickets/{ticketId}" + "/attachments/{fileId}/download")
-                .buildAndExpand(ticketId, attachment.id())
+                .fromPath("/api/v1/tickets/{ticketId}/attachments/{fileId}/download")
+                .buildAndExpand(ticketId, attachment.getId())
                 .toUri();
 
         return ResponseEntity.created(location)
@@ -54,7 +55,7 @@ public class TicketAttachmentController {
                         .from(attachment));
     }
 
-    // ====== DOWNLOAD ATTACHMENT =======
+    // ====== Download Attachment
 
     @GetMapping("/{fileId}/download")
     public ResponseEntity<Resource> download(
@@ -68,13 +69,13 @@ public class TicketAttachmentController {
         // set filename when it is downloaded
         String disposition = ContentDisposition
                 .attachment()
-                .filename(metadata.originalFilename(), StandardCharsets.UTF_8)
+                .filename(metadata.getOriginalFilename(), StandardCharsets.UTF_8)
                 .build()
                 .toString();
 
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(metadata.contentType()))
-                .contentLength(metadata.fileSize())
+                .contentType(MediaType.parseMediaType(metadata.getContentType()))
+                .contentLength(metadata.getFileSize())
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
                 //.header("X-Content-Type-Options", "nosniff") di comment karena sudah ada di SecurityHeadersFilter
                 .cacheControl(CacheControl.noStore())
